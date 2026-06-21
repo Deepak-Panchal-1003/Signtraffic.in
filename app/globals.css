@@ -1,0 +1,312 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --font-display: var(--font-display);
+  --color-ink: #111111;
+  --color-canvas: #ffffff;
+  --color-soft-cloud: #f5f5f5;
+  --color-charcoal: #39393b;
+  --color-ash: #4b4b4d;
+  --color-mute: #707072;
+  --color-stone: #9e9ea0;
+  --color-hairline: #cacacb;
+  --color-hairline-soft: #e5e5e5;
+  --color-sale: #d30005;
+  --color-sale-deep: #780700;
+  --color-success: #007d48;
+  --color-success-bright: #1eaa52;
+  --color-info: #1151ff;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: 18px;
+  --radius-md: 24px;
+  --radius-lg: 30px;
+  --radius-xl: 30px;
+  --radius-2xl: 30px;
+  --radius-3xl: 30px;
+  --radius-4xl: 30px;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+:root {
+  --ink: #111111;
+  --canvas: #ffffff;
+  --soft-cloud: #f5f5f5;
+  --charcoal: #39393b;
+  --ash: #4b4b4d;
+  --mute: #707072;
+  --stone: #9e9ea0;
+  --hairline: #cacacb;
+  --hairline-soft: #e5e5e5;
+  --sale: #d30005;
+  --sale-deep: #780700;
+  --success: #007d48;
+  --success-bright: #1eaa52;
+  --info: #1151ff;
+  --section-gap: 48px;
+  --background: #ffffff;
+  --foreground: #111111;
+  --card: #ffffff;
+  --card-foreground: #111111;
+  --popover: #ffffff;
+  --popover-foreground: #111111;
+  --primary: #111111;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #111111;
+  --muted: #f5f5f5;
+  --muted-foreground: #707072;
+  --accent: #f5f5f5;
+  --accent-foreground: #111111;
+  --destructive: #d30005;
+  --border: #cacacb;
+  --input: #e5e5e5;
+  --ring: #111111;
+  --chart-1: #111111;
+  --chart-2: #707072;
+  --chart-3: #9e9ea0;
+  --chart-4: #cacacb;
+  --chart-5: #f5f5f5;
+  --radius: 0px;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #111111;
+  --sidebar-primary: #111111;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f5f5f5;
+  --sidebar-accent-foreground: #111111;
+  --sidebar-border: #cacacb;
+  --sidebar-ring: #111111;
+}
+
+.dark {
+  --background: #111111;
+  --foreground: #ffffff;
+  --card: #111111;
+  --card-foreground: #ffffff;
+  --popover: #111111;
+  --popover-foreground: #ffffff;
+  --primary: #ffffff;
+  --primary-foreground: #111111;
+  --secondary: #39393b;
+  --secondary-foreground: #ffffff;
+  --muted: #39393b;
+  --muted-foreground: #9e9ea0;
+  --accent: #39393b;
+  --accent-foreground: #ffffff;
+  --destructive: #d30005;
+  --border: #4b4b4d;
+  --input: #4b4b4d;
+  --ring: #9e9ea0;
+  --sidebar: #111111;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: #111111;
+  --sidebar-accent: #39393b;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #4b4b4d;
+  --sidebar-ring: #9e9ea0;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-canvas text-ink antialiased overflow-x-hidden;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center text-center bg-ink text-white font-medium text-base px-8 h-12 rounded-full transition-colors hover:bg-[#333333] active:bg-[#4d4d4d];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center text-center bg-soft-cloud text-ink font-medium text-base px-8 h-12 rounded-full transition-colors hover:bg-hairline active:bg-[#b0b0b1];
+  }
+
+  .btn-outline-on-image {
+    @apply inline-flex items-center justify-center text-center bg-canvas text-ink font-medium text-base px-6 py-3 rounded-full transition-colors hover:bg-soft-cloud active:bg-hairline;
+  }
+
+  .btn-sm {
+    @apply inline-flex items-center justify-center text-center font-medium text-sm px-4 py-2 h-10 rounded-full transition-colors;
+  }
+
+  .search-card {
+    @apply bg-canvas border border-hairline shadow-[0_8px_32px_rgba(0,0,0,0.12)] rounded-2xl;
+  }
+
+  .search-card-input {
+    @apply w-full text-base sm:text-lg font-medium text-ink bg-transparent outline-none placeholder:text-mute;
+  }
+
+  .search-result-card {
+    @apply rounded-xl border border-transparent px-4 py-3 transition-colors hover:bg-soft-cloud hover:border-hairline;
+  }
+
+  .filter-chip {
+    @apply inline-flex items-center bg-canvas text-ink font-medium text-base border border-hairline rounded-full px-4 py-2 transition;
+  }
+
+  .filter-chip-active {
+    @apply inline-flex items-center bg-ink text-white font-medium text-base rounded-full px-4 py-2;
+  }
+
+  .display-campaign {
+    font-family: var(--font-display), var(--font-sans), sans-serif;
+    font-size: clamp(1.75rem, 4vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+
+  .display-campaign-lg {
+    font-family: var(--font-display), var(--font-sans), sans-serif;
+    font-size: clamp(2rem, 5vw, 4.5rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+
+  .heading-xl {
+    @apply text-2xl sm:text-[32px] font-medium leading-tight text-ink;
+  }
+
+  .heading-lg {
+    @apply text-xl sm:text-2xl font-medium leading-tight text-ink;
+  }
+
+  .heading-md {
+    @apply text-base font-medium leading-relaxed text-ink;
+  }
+
+  .body-md {
+    @apply text-base font-normal leading-normal text-ink;
+  }
+
+  .body-strong {
+    @apply text-base font-medium leading-normal text-ink;
+  }
+
+  .caption-md {
+    @apply text-sm font-medium leading-normal text-mute;
+  }
+
+  .caption-sm {
+    @apply text-xs font-medium leading-normal text-mute;
+  }
+
+  .link-md {
+    @apply text-base font-medium underline underline-offset-2 text-ink transition;
+  }
+
+  .product-card {
+    @apply bg-canvas text-ink rounded-none p-0;
+  }
+
+  .product-card-image {
+    @apply bg-soft-cloud rounded-none aspect-square relative overflow-hidden flex items-center justify-center;
+  }
+
+  .image-contain {
+    @apply object-contain object-center p-4 sm:p-5;
+  }
+
+  .badge-promo {
+    @apply inline-flex items-center bg-canvas text-ink border border-hairline text-xs font-medium rounded-full px-3 py-1;
+  }
+
+  .faq-row {
+    @apply bg-canvas text-ink border-b border-hairline py-6;
+  }
+
+  .utility-bar {
+    @apply bg-soft-cloud text-ink text-xs font-medium h-9;
+  }
+
+  .primary-nav {
+    @apply bg-canvas text-ink h-14;
+  }
+
+  .nav-link-active {
+    @apply text-ink border-b-2 border-ink;
+  }
+
+  .section-gap {
+    @apply py-12 sm:py-16;
+  }
+
+  .section-stack {
+    @apply flex flex-col gap-6 sm:gap-12 lg:gap-16;
+  }
+
+  .page-container {
+    @apply w-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-8;
+  }
+
+  .carousel-dots {
+    @apply flex items-center justify-center gap-2 py-4;
+  }
+
+  .hairline-top {
+    @apply border-t border-hairline;
+  }
+
+  .hairline-bottom {
+    @apply border-b border-hairline;
+  }
+
+  .sticky-bar-shadow {
+    box-shadow: inset 0 -1px 0 var(--hairline-soft);
+  }
+}
