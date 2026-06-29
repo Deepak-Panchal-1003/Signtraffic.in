@@ -139,7 +139,7 @@ export default function SlugPageSections({
 
       {/* Section 1 — Portfolio Gallery */}
       <AnimatedSection>
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-6 [column-fill:balance]">
           <h2 className="heading-lg">Our Work in {title}</h2>
           <PortfolioMasonry
             images={set.portfolioGrid}
@@ -147,6 +147,7 @@ export default function SlugPageSections({
             showFeatured
             categoryName={title}
             projectCount={pool.length}
+         
           />
         </div>
       </AnimatedSection>

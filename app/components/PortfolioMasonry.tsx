@@ -97,9 +97,9 @@ export default function PortfolioMasonry({
   const visibleImages = maxImages ? images.slice(0, maxImages) : images;
 
   return (
-    <div className={`columns-2 sm:columns-3 lg:columns-4 gap-2 ${className}`}>
+   <div className={`columns-2 sm:columns-3 lg:columns-4 [column-gap:16px] sm:[column-gap:20px] lg:[column-gap:24px] ${className}`}>
       {visibleImages.map((src, i) => (
-        <AnimatedItem key={`${src}-${i}`} delay={i * 0.04} className="break-inside-avoid mb-2">
+        <AnimatedItem key={`${src}-${i}`} delay={i * 0.04} className="break-inside-avoid mb-4 sm:mb-5 lg:mb-6 overflow-hidden rounded-lg">
           <PortfolioImage
             src={src}
             alt={`${title} ${i + 1}`}
